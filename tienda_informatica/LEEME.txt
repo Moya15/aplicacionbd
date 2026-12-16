@@ -1,0 +1,53 @@
+INVENTA — GESTIÓN DE TIENDA INFORMÁTICA
+======================================
+
+CÓMO ABRIR LA APLICACIÓN
+1. Extrae el ZIP completo en una carpeta de tu ordenador.
+2. Abre index.html con Chrome o Edge actualizado.
+3. Mantén una conexión a Internet para cargar sql.js 1.11.0 y su archivo WASM
+   desde cdnjs. No necesitas instalar Node.js, MySQL ni iniciar un servidor web.
+4. Permite el almacenamiento IndexedDB. No uses navegación privada si deseas
+   conservar tus datos. Mantén la misma ruta, navegador y perfil de usuario.
+
+PRIMEROS PASOS
+Crea un proveedor y un cliente. A continuación crea un producto vinculado a
+ese proveedor. Finalmente registra una venta seleccionando cliente y producto.
+Usa el menú lateral para crear, buscar, editar o eliminar registros.
+El resumen muestra recuentos, existencias, ingresos y ventas recientes.
+Los datos se guardan automáticamente en IndexedDB después de cada operación.
+Puedes descargar una copia del archivo SQLite desde el menú lateral.
+Borrar datos del navegador o cambiar la ubicación puede impedir acceder a la
+base almacenada. La copia SQLite es un respaldo exportable, no un archivo que
+la aplicación importe automáticamente. No se incluyen datos de ejemplo.
+
+ESQUEMA Y RELACIONES
+clientes 1 ---- N ventas
+proveedores 1 ---- N productos
+productos 1 ---- N ventas
+La aplicación usa exactamente las cuatro tablas del SQL original. SQLite usa
+INTEGER PRIMARY KEY AUTOINCREMENT para los identificadores y TEXT para la fecha
+(en formato ISO local). Los importes se validan con un máximo de dos decimales
+y rango NUMERIC(10,2). SQLite no tiene un tipo decimal fijo nativo.
+Las claves ajenas son obligatorias, se activa foreign_keys y se usa RESTRICT.
+Los registros dependientes deben eliminarse antes que sus registros padre.
+Las ventas no alteran automáticamente el stock: el SQL original no define esa
+regla de negocio. Las unidades disponibles se editan desde Productos.
+
+ARQUITECTURA MVC
+index.html: estructura y carga de scripts clásicos (sin módulos ES).
+css/estilos.css: diseño adaptable.
+js/database.js: motor SQLite, esquema y persistencia IndexedDB.
+js/modelo.js: consultas, operaciones CRUD y validaciones.
+js/vista.js: interfaz, estadísticas, tablas y formularios.
+js/controlador.js: eventos y coordinación entre vista y modelo.
+js/app.js: inicialización de la aplicación.
+
+VERIFICACIÓN
+Se ha comprobado la sintaxis de todos los archivos JavaScript con Node.js
+(solo como herramienta de comprobación, no es necesario para usar la app).
+Se ha probado el esquema con SQLite y las restricciones de unicidad, claves
+ajenas, eliminación restringida, precios, existencias y cantidades.
+La prueba integral desde file:// no pudo ejecutarse en el entorno de creación
+por la política del navegador que bloquea la apertura de archivos locales.
+La carga de la CDN y el acceso a IndexedDB dependen de la conexión y de la
+configuración de seguridad del navegador del usuario.

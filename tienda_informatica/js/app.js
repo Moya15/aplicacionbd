@@ -1,0 +1,3 @@
+'use strict';
+// Punto de entrada. Los scripts clásicos funcionan directamente desde file://.
+(async()=>{try{await Database.init();Controlador.init();Vista.status('Datos guardados',true);}catch(e){Vista.status('Error de inicio',false);Vista.$('view').replaceChildren();const h=document.createElement('h1');h.textContent='No se pudo iniciar la aplicación';const p=document.createElement('p');p.textContent='Comprueba la conexión a Internet y que Chrome o Edge permitan el almacenamiento local (IndexedDB). Abre index.html desde la carpeta extraída y vuelve a cargar la página.';Vista.$('view').append(h,p);Vista.notify(Modelo.mensaje(e),'error');}})();
